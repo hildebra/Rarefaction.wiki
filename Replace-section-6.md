@@ -5,9 +5,9 @@ http://psbweb05.psb.ugent.be/lotus/tutorial_R.html
 ## What previously happend:
 Dowload and extract [this data](setwd(“dir_to_data”)) and start R.
 ```R
-M = read.delim(file="higherLvl/Genus.txt",row.names=1)
-M = as.matrix(M)
-M1 = sweep(M,2,colSums(M),"/")
+M   <- read.delim(file="higherLvl/Genus.txt",row.names=1)
+M   <- as.matrix(M)
+M1  <- sweep(M,2,colSums(M),"/")
 ```
 
 ## Data normalization II
