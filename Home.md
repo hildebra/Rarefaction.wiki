@@ -3,5 +3,5 @@ We try to address the most urgent questions here and provide some examples for y
 
 ## RTK tutorial
 A first simple tutorial is being created here:
-[Basic tutorial](https://github.com/hildebra/Rarefaction/wiki/RTK-Tutorial)
+[RTK Tutorial](https://github.com/hildebra/Rarefaction/wiki/RTK-Tutorial)
 
