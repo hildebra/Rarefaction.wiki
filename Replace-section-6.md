@@ -1,0 +1,41 @@
+This replaces section 6 off the Lotus tutorial:
+
+http://psbweb05.psb.ugent.be/lotus/tutorial_R.html
+
+## What previously happend:
+Dowload and extract [this data](setwd(“dir_to_data”)) and start R.
+```R
+M = read.delim(file="higherLvl/Genus.txt",row.names=1)
+M = as.matrix(M)
+M1 = sweep(M,2,colSums(M),"/")
+```
+
+## Data normalization II
+
+A different way to normalize the data is to sample exactly equal amounts of 16S rDNA for each sample in this experiment. Of course in practice this is impossible to do, but we can simulate this, by randomly selecting a subset of 16S rDNA. This is called rarefaction. Rarefy your original abundance matrix (M) into M2, using 2000 reads per sample:
+```R
+if (!require("rtk")) install.packages("rtk"); 
+library(rtk)
+rarefied <-  rtk((M), depth = 2000, ReturnMatrix = 1)
+M2       <- rarefied$raremat[[1]]
+colSums(M2)
+```
+Use `colSums(M2)` to check if the rarefaction worked. The main use of rarefaction is in calculating diversity and richness correctly, for this we will look in the following at observed richness. The concept of observed richness within a sample is pretty simple (but useful): richness describes the number of different species that occur at least once in a sample. This can be calculated in two steps: 
+```R
+OnceOrMoreOftenPresent = M1>0
+```
+The sum of each column in this matrix will tell us how many species were detected in total within the respective sample:
+```R
+rich1  <- apply(OnceOrMoreOftenPresent,2,sum)
+```
+Compare the richness values in “rich1” to the richness obtained on the rarefied matrix M2, calculated with a shortened command:
+```R
+rich2  <- apply(M2>0,2,sum)
+```
+Compare rich1 and rich2 in a matrix value by value. This can be easily done using the “cbind” command to bind two vectors column-wise together, so we get a matrix with 2 columns. What does the second part of the command do? What happens if you change that to order(rich2)?
+```R
+cbind(rich1,rich2)[order(rich1),]
+```
+Discuss which richness values have the highest value to the researcher and why the order is very different between these two richness estimates. Is one way clearly wrong?
+
+Why did we choose 2000 as cutoff for the sequences per sample? What is the maximum value we could choose?
