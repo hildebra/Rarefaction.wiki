@@ -1,4 +1,4 @@
-This replaces section 6 off the Lotus tutorial:
+This replaces section 6 of the Lotus tutorial:
 
 http://psbweb05.psb.ugent.be/lotus/tutorial_R.html
 
