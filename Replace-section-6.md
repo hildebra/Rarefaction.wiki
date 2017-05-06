@@ -45,9 +45,9 @@ Why did we choose 2000 as cutoff for the sequences per sample? What is the maxim
 ## Collectors curve
 To create a collectors curve of the dataset is as easy as calling:
 ```R
-collectors.curve(M1, times = 100, bin = 1, ylab = "Diversity", xlab = "Samples", col = 2, col2 = 1)
+collectors.curve(M1, times = 100, bin = 1, ylab = "Diversity", xlab = "Samples", col = 3, col2 = 1)
 ```
-This creates a colectors curve, sampeling a hundret times without bining samples and coloring the border black (1) while keeping the background red (2). Changing the object from M1 to the rarefied dataset M2 allows the visualisation of the rarefaction result.
+This creates a colectors curve, sampeling a hundret times without bining samples and coloring the border black (1) while keeping the background green (3). Changing the object from M1 to the rarefied dataset M2 allows the visualisation of the rarefaction result.
 
 ## Plotting richness and diversity
 To visualize richness and diversity of the samples is as easy as calling `plot(rarefied)` on the dataset rarefied by RTK.
