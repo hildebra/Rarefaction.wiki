@@ -39,3 +39,12 @@ cbind(rich1,rich2)[order(rich1),]
 Discuss which richness values have the highest value to the researcher and why the order is very different between these two richness estimates. Is one way clearly wrong?
 
 Why did we choose 2000 as cutoff for the sequences per sample? What is the maximum value we could choose?
+
+
+
+## Collectors curve
+To create a collectors curve of the dataset is as easy as calling:
+```R
+collectors.curve(M1, times = 100, bin = 1, ylab = "Diversity", xlab = "Samples", col = 2, col2 = 1)
+```
+This creates a colectors curve, sampeling a hundret times without bining samples and coloring the border black (1) while keeping the background red (2).
