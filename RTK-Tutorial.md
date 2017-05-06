@@ -49,3 +49,9 @@ This can the be plotted in groups, definable via a simple vector:
 
 ```
 
+### Collectors curve
+Creating a collectors curve from this rarefied dataset is now pretty easy:
+
+```R
+ collectors.curve(rarefied, times = 100, bin = 1, ylab = "Diversity", xlab = "Samples", col = 2, col2 = 1)
+```
