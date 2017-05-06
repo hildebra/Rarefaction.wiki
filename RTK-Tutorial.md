@@ -42,7 +42,7 @@ library(rtk)
 otu      <- 'OTU_mat.txt'
 depth    <- 2000
 # rarefy table directly to a known depth
-rarefied <- rtk(otu, depth = depth)
+rarefied <- rtk(otu, depth = depth, ReturnMatrix = 1)
 ```
 This can the be plotted in groups, definable via a simple vector:
 ```R
