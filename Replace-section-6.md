@@ -47,4 +47,19 @@ To create a collectors curve of the dataset is as easy as calling:
 ```R
 collectors.curve(M1, times = 100, bin = 1, ylab = "Diversity", xlab = "Samples", col = 2, col2 = 1)
 ```
-This creates a colectors curve, sampeling a hundret times without bining samples and coloring the border black (1) while keeping the background red (2).
+This creates a colectors curve, sampeling a hundret times without bining samples and coloring the border black (1) while keeping the background red (2). Changing the object from M1 to the rarefied dataset M2 allows the visualisation of the rarefaction result.
+
+## Plotting richness and diversity
+To visualize richness and diversity of the samples is as easy as calling `plot(rarefied)` on the dataset rarefied by RTK.
+Without grouping the samples into clusters, this makes very little sense. Grouping the samples could be done using the column names like this:
+```R
+groups <- sapply((colnames(M2)), substr,start = 1, stop = 2)
+plot(rarefied, groups = groups, div = 'richness')
+```
+Which shows equal diversity across the groups. To plot a rarefaction curve is equally easy, but requires fresh rarefaction to several depths first:
+```R
+rarefiedCurve <-  rtk((M), depth = seq(10,2000, length.out = 50), ReturnMatrix = 1)
+groups <- sapply((colnames(M2)), substr,start = 1, stop = 2)
+plot(rarefiedCurve, groups = groups, div = 'richness', raw = T, pch = c(1,5,16), xlab = 'Depth', ylab = 'Richness', fit = F, lty = 0)
+```
+
